@@ -1,5 +1,7 @@
 flask>=3.0.0
 flask-sqlalchemy>=3.1.1
+# 2.1 cambia el driver por defecto de postgresql:// a psycopg 3, que no instalamos.
+sqlalchemy>=2.0,<2.1
 flask-cors>=4.0.0
 pymongo[srv]>=4.6.0
 psycopg2-binary>=2.9.9
