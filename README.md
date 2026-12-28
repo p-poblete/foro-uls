@@ -11,6 +11,17 @@ anidados de profundidad arbitraria. Incluye moderación de contenido con
 reportes, un panel de moderación completo (rol delegado a Auth0 RBAC) y un
 sistema de notificaciones que cubre toda la actividad relevante del foro.
 
+## Demo en producción
+
+| Componente | URL |
+|------------|-----|
+| Frontend | <https://foro-uls.readuls.workers.dev> |
+| API (backend) | <https://readuls-843408448797.us-central1.run.app> |
+
+> **Estado a 2026-12-28:** el frontend carga, pero la API responde con error
+> (503) en todas las rutas, así que el inicio de sesión y el contenido no
+> funcionan. Para probar la aplicación usa el arranque local con Docker.
+
 ## Resumen funcional (v2.0)
 
 - **Cuentas y perfiles:** login/logout con Google institucional vía Auth0,
@@ -34,26 +45,6 @@ sistema de notificaciones que cubre toda la actividad relevante del foro.
 
 Detalle técnico completo por módulo: [backend/README.md](backend/README.md),
 [frontend/README.md](frontend/README.md), [bd/README.md](bd/README.md).
-
-## Integrantes
-
-| Integrante | Correo | Rol |
-|------------|--------|-----|
-| Leonardo Pachari | lpacharig@ulasalle.edu.pe | Base de datos |
-| Nicolle Lozano | nlozanov@ulasalle.edu.pe | Frontend |
-| Katherine Saico | ksaicoc@ulasalle.edu.pe | Despliegue / Docker |
-| Piero Poblete | ppobletea@ulasalle.edu.pe | Autenticación |
-| Elias Manchego | emanchego@ulasalle.edu.pe | Backend |
-
-## Demo en producción
-
-| Componente | URL |
-|------------|-----|
-| Frontend | <https://foro-uls.readuls.workers.dev> |
-| API (backend) | <https://readuls-843408448797.us-central1.run.app> |
-
-> La primera petición al backend puede tardar ~1-3s si el servicio estaba
-> inactivo (Cloud Run escala a cero).
 
 ## Arquitectura
 
@@ -141,6 +132,21 @@ docker compose up -d --build
 Para el login en local, añade `http://localhost:5000/oauth/callback` a las
 *Allowed Callback URLs* de tu aplicación en Auth0.
 
+## Tests
+
+Pruebas unitarias de la validación del correo institucional y del control de
+acceso (token JWT, rol de moderador, dueño y privacidad). No usan red ni bases
+de datos. Desde la raíz, con Python 3.12 o superior:
+
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt pytest
+pytest
+```
+
+GitHub Actions las ejecuta en cada push y pull request.
+
 ## Probar la API (Postman)
 
 Importa `postman_collection.json`. Trae endpoints **públicos** y **protegidos**
@@ -162,3 +168,19 @@ Run (backend), Neon (PostgreSQL), MongoDB Atlas (MongoDB), Cloudflare R2
 Las variables van en `backend/.env` y `frontend/.env` (ambos ignorados por git).
 Usa los archivos `.env.example` como plantilla. **Nunca subas credenciales reales
 al repositorio.**
+
+## Estado y limitaciones
+
+- La API de producción está caída (ver [Demo en producción](#demo-en-producción)).
+- Las pruebas cubren solo `validators.py` y `auth_utils.py`; los endpoints y el
+  frontend no tienen pruebas automatizadas.
+
+## Integrantes
+
+| Integrante | Rol |
+|------------|-----|
+| Leonardo Pachari | Base de datos |
+| Nicolle Lozano | Frontend |
+| Katherine Saico | Despliegue / Docker |
+| Piero Poblete | Autenticación |
+| Elias Manchego | Backend |
