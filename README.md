@@ -19,8 +19,11 @@ sistema de notificaciones que cubre toda la actividad relevante del foro.
 | API (backend) | <https://readuls-843408448797.us-central1.run.app> |
 
 > **Estado a 2026-12-28:** el frontend carga, pero la API responde con error
-> (503) en todas las rutas, así que el inicio de sesión y el contenido no
-> funcionan. Para probar la aplicación usa el arranque local con Docker.
+> (500 o 503) en todas las rutas probadas, así que el inicio de sesión y el
+> contenido no funcionan. La causa no está confirmada: falta revisar los logs de
+> Cloud Run y, probablemente, volver a desplegar el backend con la versión de
+> `main`, que ya corrige un fallo de arranque. Para probar la aplicación usa el
+> arranque local con Docker.
 
 ## Resumen funcional (v2.0)
 
